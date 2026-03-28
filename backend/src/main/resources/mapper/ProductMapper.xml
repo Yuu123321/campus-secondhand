@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.secondhand.mapper.ProductMapper">
+    <resultMap id="BaseResultMap" type="com.campus.secondhand.entity.Product">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="category_id" property="categoryId" />
+        <result column="title" property="title" />
+        <result column="description" property="description" />
+        <result column="price" property="price" />
+        <result column="status" property="status" />
+        <result column="view_count" property="viewCount" />
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.campus.secondhand.entity.Product">
+        INSERT INTO product (
+            user_id, category_id, title, description, price, status, view_count, created_at, updated_at
+        ) VALUES (
+            #{userId}, #{categoryId}, #{title}, #{description}, #{price}, #{status}, #{viewCount}, NOW(), NOW()
+        )
+    </insert>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long">
+        SELECT * FROM product WHERE id = #{id}
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        SELECT * FROM product WHERE status = 1 ORDER BY created_at DESC LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap" parameterType="java.lang.Long">
+        SELECT * FROM product WHERE user_id = #{userId} ORDER BY created_at DESC LIMIT #{offset}, #{size}
+    </select>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.campus.secondhand.entity.Product">
+        UPDATE product
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="viewCount != null">view_count = #{viewCount},</if>
+            updated_at = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        DELETE FROM product WHERE id = #{id}
+    </delete>
+</mapper>
